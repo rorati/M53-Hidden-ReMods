@@ -1,7 +1,6 @@
-id=m53mods
-name=M53 Hidden Mods
-version=v1.0.1
-versionCode=2
-author=daft plonker
-description=Adds S-Series features to the Galaxy M53.
-updateJson=https://raw.githubusercontent.com/daft-plonker/M53-Hidden-Mods/main/update.json
+id=m53-rehidden-mods
+name=M53 ReHidden Mods
+version=v1.0.0
+versionCode=210
+author=rorati, daft-plonker
+description=

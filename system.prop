@@ -1,5 +1,4 @@
-# THIS REPAIRS THE SMART VIEW FEATURE
-wlan.wfd.hdcp=disable
-
-# THIS REPAIRS THE S-HEALTH APP
-ro.config.tima=0
+# M53 Hidden Mods v2.1.0 - system.prop intencionalmente sem overrides ativos.
+# Todas as propriedades gerenciadas (ex: wlan.wfd.hdcp=disable quando ENABLE_SMARTVIEW_FIX=1)
+# sao aplicadas e revertidas exclusivamente por config.sh + common.sh com snapshot de restauracao.
+# Nunca definir ro.config.tima=0 ou wlan.wfd.hdcp estaticamente neste arquivo no perfil DFRoot.
