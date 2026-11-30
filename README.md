@@ -73,7 +73,7 @@ Items with a ~~strikethrough~~ are from the original Android 13 repository and w
 - **KernelSU** (compatible with permanent KernelSU or temporary KernelSU via [DFRoot](https://github.com/diabl0w/DFRoot)).
 - No metamodule required (`skip_mount` + verified bind-mounts with SELinux `Enforcing` preserved).
 
-1. Download `M53-ReHidden-Mods-v1.0.0-KSU-DFRoot.zip` from the repository or **Releases**.
+1. Download `M53-Hidden-ReMods.zip` from the repository or **Releases**.
 2. Install it through **KernelSU Manager** and reboot your device (or re-activate DFRoot).
 3. *(Optional)* Edit `/data/adb/modules/m53-rehidden-mods/config.sh` to toggle individual features (`1` / `0`), or manage live without rebooting:
    ```sh
