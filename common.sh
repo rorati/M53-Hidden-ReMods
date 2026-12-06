@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # =============================================================================
-# M53 Hidden Mods v2.1.0 - Runtime compartilhado (DFRoot / KernelSU / One UI 8)
+# M53 ReHidden Mods v2.0.0 - Runtime compartilhado (DFRoot / KernelSU / One UI 8)
 # =============================================================================
 # Responsabilidades:
 #   - Entrada estrita no mount namespace global do PID 1 (aborta em falha)
@@ -604,19 +604,89 @@ apply_camera_xml_rules() {
     if [ "${ENABLE_CAM_4K_VDIS_EXPERIMENTAL:-1}" = "1" ]; then
         _step_cf_attr "$cf_out" BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160 vdis true 0 || return 1
     fi
-    if [ "${ENABLE_CAM_PORTRAIT_VIDEO_4K_VDIS:-1}" = "1" ]; then
-        _step_cf_val "$cf_out" SUPPORT_4K_PORTRAITVIDEO true || return 1
-        _step_cf_val "$cf_out" SUPPORT_VDIS_PORTRAITVIDEO true || return 1
-    fi
-    if [ "${ENABLE_CAM_PRO_RGB_CONVERSION:-1}" = "1" ]; then
-        _step_cf_val "$cf_out" SUPPORT_PRO_RGB_CONVERSION true || return 1
-    fi
     if [ "${ENABLE_CAM_PRO_RAW_EXPERIMENTAL:-1}" = "1" ]; then
         _step_cf_val "$cf_out" CAMERA_SUPPORT_PICTURE_FORMAT true || return 1
-        _step_cf_val "$cf_out" SUPPORT_PRO_RAW_ONLY_PICTURE_FORMAT true || return 1
     fi
     if [ "${ENABLE_CAM_SINGLE_TAKE_COLLAGES_EXPERIMENTAL:-1}" = "1" ]; then
         _step_cf_val "$cf_out" SUPPORT_SINGLE_TAKE_COLLAGES true || return 1
+    fi
+    if [ "${ENABLE_CAM_PRO_ULTRAWIDE:-1}" = "1" ]; then
+        _step_cf_val "$cf_out" SUPPORT_EXPAND_SHUTTER_SPEED true || return 1
+    fi
+    if [ "${ENABLE_CAM_TRACKING_AF:-1}" = "1" ]; then
+        _step_cf_val "$cf_out" SUPPORT_OBJECT_TRACKING_AF true || return 1
+        _step_cf_val "$cf_out" SUPPORT_VIDEO_STABILIZATION_WITH_TRACKING_AF true || return 1
+        _step_cf_val "$cf_out" SUPPORT_MULTI_AF true || return 1
+        _step_cf_attr "$cf_out" BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080 object-tracking true 0 || return 1
+        _step_cf_attr "$cf_out" BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1280X720 object-tracking true 0 || return 1
+        _step_cf_attr "$cf_out" BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160 object-tracking true 0 || return 1
+        _step_cf_attr "$cf_out" BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_60FPS object-tracking true 0 || return 1
+    fi
+    if [ "${ENABLE_CAM_ASSISTANT_EXTRAS:-1}" = "1" ]; then
+        _step_cf_val "$cf_out" SUPPORT_CAMERA_ASSISTANT_CROP_ZOOM_X2 true || return 1
+        _step_cf_val "$cf_out" SUPPORT_CAMERA_ASSISTANT_AUTO_LENS_SWITCHING true || return 1
+        _step_cf_val "$cf_out" SUPPORT_CAMERA_ASSISTANT_ADAPTIVE_PIXEL true || return 1
+        _step_cf_val "$cf_out" SUPPORT_CAMERA_ASSISTANT_NIGHT_VIDEO true || return 1
+        _step_cf_val "$cf_out" SUPPORT_CAMERA_ASSISTANT_WIDE_FLASH_MENU true || return 1
+    fi
+    if [ "${ENABLE_CAM_VIDEO_EXTRAS:-1}" = "1" ]; then
+        _step_cf_val "$cf_out" SUPPORT_VIDEO_MODE_ZOOM_ROCKER true || return 1
+        _step_cf_val "$cf_out" SUPPORT_VIDEO_HDR true || return 1
+        _step_cf_val "$cf_out" SUPPORT_VIDEO_AUTO_FRAMING true || return 1
+        _step_cf_val "$cf_out" SUPPORT_BACK_VIDEO_AUTO_FRAMING true || return 1
+        _step_cf_val "$cf_out" SUPPORT_FRONT_VIDEO_AUTO_FRAMING true || return 1
+        _step_cf_val "$cf_out" SUPPORT_SUPER_SLOW_MOTION_AUTO_DETECTION true || return 1
+    fi
+    if [ "${ENABLE_CAM_4K_60FPS_VDIS_UW_EXPERIMENTAL:-1}" = "1" ]; then
+        _step_cf_attr "$cf_out" BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_60FPS vdis true 0 || return 1
+        _step_cf_attr "$cf_out" FRONT_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160 vdis true 0 || return 1
+        _step_cf_attr "$cf_out" FRONT_CAMCORDER_RESOLUTION_FEATURE_MAP_1920X1080_60FPS vdis true 0 || return 1
+    fi
+    if [ "${ENABLE_CAM_PORTRAIT_VIDEO_MODE:-0}" = "1" ]; then
+        _step_cf_attr "$cf_out" SHOOTING_MODE_LIVE_FOCUS_VIDEO back LIVE_FOCUS_VIDEO 1 || return 1
+        _step_cf_attr "$cf_out" SHOOTING_MODE_LIVE_FOCUS_VIDEO front LIVE_FOCUS_VIDEO 0 || return 1
+        _step_cf_attr "$cf_out" SHOOTING_MODE_LIVE_FOCUS_VIDEO enable true 0 || return 1
+        _step_cf_attr "$cf_out" SHOOTING_MODE_LIVE_FOCUS_VIDEO more true 0 || return 1
+        _step_cf_attr "$cf_out" SHOOTING_MODE_LIVE_FOCUS_VIDEO order 15 0 || return 1
+        _step_cf_val "$cf_out" SUPPORT_LIVE_FOCUS_VIDEO_BEAUTY true || return 1
+    fi
+    if [ "${ENABLE_CAM_QOL_AND_HIGHRES:-1}" = "1" ]; then
+        _step_cf_val "$cf_out" SUPPORT_ADVANCED_INTELLIGENT_OPTIONS true || return 1
+        _step_cf_val "$cf_out" SUPPORT_NIGHT_CAPTURE_STOP true || return 1
+        _step_cf_val "$cf_out" SUPPORT_PHOTO_NIGHT true || return 1
+        _step_cf_val "$cf_out" SUPPORT_PHOTO_NIGHT_IN_WIDE_LENS true || return 1
+        _step_cf_val "$cf_out" SUPPORT_ZOOM_MAP_VIEW true || return 1
+        _step_cf_val "$cf_out" SUPPORT_STABILITY_INDICATOR true || return 1
+        _step_cf_val "$cf_out" SUPPORT_QUICK_SHUTTER true || return 1
+        _step_cf_val "$cf_out" SUPPORT_FLASH_IN_WIDE_LENS true || return 1
+        _step_cf_val "$cf_out" SUPPORT_WIDE_LENS_CORRECTION true || return 1
+        _step_cf_val "$cf_out" SUPPORT_LIVE_BEAUTY_SHAPE_CORRECTION true || return 1
+        _step_cf_val "$cf_out" SUPPORT_WATERMARK_FONT_SAMSUNG_SHARP_SANS true || return 1
+        _step_cf_val "$cf_out" SUPPORT_POST_PROCESSING_MOTION_PHOTO true || return 1
+        _step_cf_val "$cf_out" SUPPORT_HYPER_LAPSE_AUTO true || return 1
+        _step_cf_val "$cf_out" SUPPORT_FRONT_HYPER_LAPSE_NIGHT true || return 1
+        _step_cf_val "$cf_out" MAX_BURST_CAPTURE_COUNT 100 || return 1
+    fi
+    if [ "${ENABLE_CAM_SMARTVIEW_RECORDING_UNLOCK:-1}" = "1" ]; then
+        _step_cf_val "$cf_out" LIMITATION_VIDEO_RECORDING_DURING_SMARTVIEW false || return 1
+        _step_cf_val "$cf_out" LIMITATION_1BY1_RECORDING_DURING_SMARTVIEW false || return 1
+        _step_cf_val "$cf_out" LIMITATION_FHD_60FPS_RECORDING_DURING_SMARTVIEW false || return 1
+        _step_cf_val "$cf_out" LIMITATION_FHD_RECORDING_DURING_SMARTVIEW false || return 1
+        _step_cf_val "$cf_out" LIMITATION_FULL_RECORDING_DURING_SMARTVIEW false || return 1
+        _step_cf_val "$cf_out" LIMITATION_UHD_RECORDING_DURING_SMARTVIEW false || return 1
+        _step_cf_val "$cf_out" LIMITATION_SLOWMOTION_DURING_SMARTVIEW false || return 1
+        _step_cf_val "$cf_out" LIMITATION_SUPER_SLOWMOTION_DURING_SMARTVIEW false || return 1
+    fi
+    if [ "${ENABLE_SINGLE_TAKE_FULL_EXTRAS:-1}" = "1" ]; then
+        _step_cf_val "$cf_out" SINGLE_TAKE_PHOTO_LOW_PERFORMANCE false || return 1
+        _step_cf_val "$cf_out" SINGLE_TAKE_USING_BEAUTY true || return 1
+        _step_cf_val "$cf_out" SINGLE_TAKE_USING_SCENE_OPTIMIZER true || return 1
+        _step_cf_val "$cf_out" SINGLE_TAKE_FRONT_CAMERA_DYNAMIC_FOV true || return 1
+        _step_cf_val "$cf_out" SUPPORT_SINGLE_TAKE_EXTENDED_CAPTURE true || return 1
+        _step_cf_val "$cf_out" SUPPORT_SINGLE_TAKE_DYNAMIC_SLOW_MO true || return 1
+        _step_cf_val "$cf_out" SUPPORT_SINGLE_TAKE_BURST_CAPTURE true || return 1
+        _step_cf_val "$cf_out" SUPPORT_SINGLE_TAKE_HIGHLIGHT_VIDEOS true || return 1
+        _step_cf_val "$cf_out" SUPPORT_VDIS_IN_SINGLE_TAKE true || return 1
     fi
     return 0
 }
@@ -624,9 +694,17 @@ apply_camera_xml_rules() {
 apply_singletake_xml_rules() {
     st_out="$1"
     if [ "${ENABLE_SINGLE_TAKE_ONEUI8:-1}" = "1" ]; then
-        _step_st_val "$st_out" ENABLE_SINGLE_TAKE_LITE false || return 1
+        # ENABLE_SINGLE_TAKE_LITE mantido stock ("true") — false ativa libengine_salient_smartCrop-jni.so
+        # que sofre double-deinit SIGSEGV em EngineSalientSmartCrop.i() (tombstone_29).
         _step_st_val "$st_out" SUPPORT_PET_DETECTION true || return 1
         _step_st_val "$st_out" SUPPORT_AI_FILTER true || return 1
+    fi
+    if [ "${ENABLE_SINGLE_TAKE_FULL_EXTRAS:-1}" = "1" ]; then
+        _step_st_val "$st_out" POLARR_SCENEKIT_LITE_MODE false || return 1
+        _step_st_val "$st_out" SUPPORT_SINGLE_BOKEH_PROCESSING true || return 1
+        _step_st_val "$st_out" SUPPORT_BEAUTY_PROCESSING true || return 1
+        _step_st_val "$st_out" SUPPORT_RAPID_MOMENT true || return 1
+        _step_st_val "$st_out" VIDEO_FRONT_REVERSE_ENABLE true || return 1
     fi
     return 0
 }
@@ -698,6 +776,71 @@ apply_floating_xml_rules() {
     fi
     if [ "${ENABLE_DSP_VOLUME_MONITOR:-1}" = "1" ]; then
         _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_AUDIO_SUPPORT_VOLUME_MONITOR DSP || return 1
+    fi
+    # --- Correcoes de chaves floating de Camera (v2.0.0) ---
+    if [ "${ENABLE_CAM_PORTRAIT_VIDEO_4K_VDIS:-0}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_4K_PORTRAITVIDEO TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_VDIS_PORTRAITVIDEO TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_30FPS_ALL_PORTRAITVIDEO TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_CINEMATIC_PORTRAITVIDEO TRUE || return 1
+    fi
+    if [ "${ENABLE_CAM_PRO_RGB_CONVERSION:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_PRO_RGB_CONVERSION TRUE || return 1
+    fi
+    if [ "${ENABLE_CAM_ASSISTANT_EXTRAS:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_MOTIONPHOTO_SOUND_TIMING TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_MOTIONPHOTO_SOUND_TYPE TRUE || return 1
+    fi
+    if [ "${ENABLE_CAM_QOL_AND_HIGHRES:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_VDIS_ON_MOTIONPHOTO TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_CAMERA_SUPPORT_HYPERLAPSE_VDISONOFF TRUE || return 1
+        _step_ff_append "$ff_out" SEC_FLOATING_FEATURE_CAMERA_DOCUMENTSCAN_SOLUTIONS OBJECT_REMOVAL || return 1
+    fi
+    # --- Novos desbloqueios de Sistema / Tela / Audio / Bateria / Game Booster (v2.0.0) ---
+    if [ "${ENABLE_DISPLAY_VIVIDNESS_NIGHT_DIM:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_LCD_CONFIG_VIVIDNESS 1 || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_LCD_CONFIG_VIVIDPLUS 1 || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_LCD_CONFIG_NIGHT_DIM 1 || return 1
+    fi
+    if [ "${ENABLE_AUDIO_MICMODE_AND_VOIP:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_AUDIO_SUPPORT_MICMODE_QUICK_PANEL TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_AUDIO_SUPPORT_RECORDING_POPUP TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_AUDIO_SUPPORT_VOIP_SOUND_LOUDER TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_AUDIO_SUPPORT_ANTI_HOWLING TRUE || return 1
+        _step_ff_append "$ff_out" SEC_FLOATING_FEATURE_AUDIO_CONFIG_SOUNDALIVE_VERSION voice_boost || return 1
+    fi
+    if [ "${ENABLE_PHOTO_HDR:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_MMFW_SUPPORT_PHOTOHDR TRUE || return 1
+    fi
+    if [ "${ENABLE_RELUMINO_OUTLINE:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_RELUMINO_EFFECT_FLAG TRUE || return 1
+    fi
+    if [ "${ENABLE_DEVICECARE_EXTRAS:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_ENHANCED_APP_LAUNCH_RESPONSIVENESS TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_SYSTEM_SUPPORT_CPU_LIMIT_DISABLE_PSM TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_BATTERY_SUPPORT_LONGLIFE_OPTION TRUE || return 1
+    fi
+    if [ "${ENABLE_BATTERY_HEALTH_MENU:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_BATTERY_SUPPORT_BSOH_SETTINGS TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_BATTERY_SUPPORT_SBP_INFO_SETTINGS TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_SETTINGS_ENABLE_EU_BATTERY_REGULATORY TRUE || return 1
+    fi
+    if [ "${ENABLE_GAMEBOOSTER_EXTRAS:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_TOUCH_FAST_RESPONSE TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_GAMEBOOSTER_CRAFT_ROUTINE TRUE || return 1
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_GRAPHICS_SUPPORT_AUTO_CONTROL_DEFAULT TRUE || return 1
+    fi
+    if [ "${ENABLE_ADAPTIVE_WIFI:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_WLAN_SUPPORT_ADAPTIVE_WIFI TRUE || return 1
+    fi
+    if [ "${ENABLE_AUTO_POWER_ON_OFF:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_SETTINGS_SUPPORT_AUTO_POWER_ON_OFF TRUE || return 1
+    fi
+    if [ "${ENABLE_GALLERY_BEST_FACE:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_GALLERY_CONFIG_BEST_FACE_MODE GPU || return 1
+    fi
+    if [ "${ENABLE_LOCKSCREEN_VIDEO_RANDOM:-1}" = "1" ]; then
+        _step_ff_set "$ff_out" SEC_FLOATING_FEATURE_LOCKSCREEN_SUPPORT_VIDEO_PLAY_RANDOM_POSITION TRUE || return 1
     fi
     return 0
 }

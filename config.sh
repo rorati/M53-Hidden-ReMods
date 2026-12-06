@@ -1,6 +1,6 @@
 #!/system/bin/sh
 # =============================================================================
-# Configuracao modular do M53 Hidden Mods v2.1.0 (Galaxy M53 5G - One UI 8)
+# Configuracao modular do M53 ReHidden Mods v2.0.0 (Galaxy M53 5G - One UI 8)
 # =============================================================================
 # Perfil projetado especificamente para KernelSU temporario via DFRoot
 # no firmware M536BXXSFGZE2 (Android 16 / One UI 8.0, kernel 6.6.82-4k).
@@ -69,8 +69,9 @@ ENABLE_CAM_HYPERLAPSE_EXTENDED=1
 # Zoom no modo Noturno (SUPPORT_NIGHT_MODE_ZOOM)
 ENABLE_CAM_NIGHT_ZOOM=1
 
-# Single Take completo em service-feature.xml
-# (ENABLE_SINGLE_TAKE_LITE=false, SUPPORT_PET_DETECTION=true, SUPPORT_AI_FILTER=true)
+# Single Take extras em service-feature.xml
+# (SUPPORT_PET_DETECTION=true, SUPPORT_AI_FILTER=true; ENABLE_SINGLE_TAKE_LITE permanece stock=true
+#  pois false ativa EngineSalientSmartCrop/libengine_salient_smartCrop-jni.so com SIGSEGV double-deinit)
 ENABLE_SINGLE_TAKE_ONEUI8=1
 
 # --- Experimentais Camera / Single Take (=1 por padrao; reversiveis via ctl.sh) ---
@@ -78,18 +79,59 @@ ENABLE_SINGLE_TAKE_ONEUI8=1
 # VDIS/EIS em gravacao 4K (BACK_CAMCORDER_RESOLUTION_FEATURE_MAP_3840X2160 vdis="true")
 ENABLE_CAM_4K_VDIS_EXPERIMENTAL=1
 
-# Video Retrato 4K e estabilizacao no Video Retrato
-# (SUPPORT_4K_PORTRAITVIDEO=true, SUPPORT_VDIS_PORTRAITVIDEO=true)
-ENABLE_CAM_PORTRAIT_VIDEO_4K_VDIS=1
+# Video Retrato 4K, VDIS, 30fps e Cinematic (desativado por padrao na v2.0.0:
+# M53 sem mapa de resolucao LIVE_FOCUS_VIDEO / sem ToF -> crash Resolution -1)
+ENABLE_CAM_PORTRAIT_VIDEO_4K_VDIS=0
 
-# Conversao de cores RGB no modo Pro (SUPPORT_PRO_RGB_CONVERSION=true)
+# Conversao de cores RGB no modo Pro / Pro RAW only (Grupo B - floating_feature.xml; corrigido na v2.0.0)
 ENABLE_CAM_PRO_RGB_CONVERSION=1
 
-# Modo Pro RAW experimental (CAMERA_SUPPORT_PICTURE_FORMAT=true, SUPPORT_PRO_RAW_ONLY_PICTURE_FORMAT=true)
+# Modo Pro RAW experimental (CAMERA_SUPPORT_PICTURE_FORMAT=true em camera-feature.xml)
 ENABLE_CAM_PRO_RAW_EXPERIMENTAL=1
 
 # Colagens automaticas no Single Take (SUPPORT_SINGLE_TAKE_COLLAGES=true)
 ENABLE_CAM_SINGLE_TAKE_COLLAGES_EXPERIMENTAL=1
+
+# --- Novos desbloqueios de Camera / Single Take v2.0.0 (hardware M53 verificado) ---
+# Nota: High Bitrate e Live Blur excluidos conforme preferencia do usuario.
+
+# Obturador estendido no Modo Pro / Pro Video (SUPPORT_BACK_WIDE_PRO removido na v2.0.0:
+# causava crash ZoomLensListView.validateZoomLensDataList por ausencia de lente normal no Pro)
+ENABLE_CAM_PRO_ULTRAWIDE=1
+
+# Rastreamento de Foco Automatico (Tracking AF) + Multi-AF + VDIS com Tracking AF
+ENABLE_CAM_TRACKING_AF=1
+
+# Camera Assistant extras ocultos (Crop Zoom 2x, Auto Lens Switch, Adaptive Pixel,
+# Night Video, Wide Flash Menu + opcoes de som do Motion Photo no floating)
+ENABLE_CAM_ASSISTANT_EXTRAS=1
+
+# Recursos extras de Video (Zoom Rocker no Video normal, Video HDR, Auto Framing,
+# auto-deteccao Super Slow-Mo; SEM High Bitrate e SEM SUPPORT_SLOW_MOTION_RESOLUTION_MENU,
+# que forcava 1080p@120 nao suportado pelo SMVR do S5KHM6 e travava na logo da camera)
+ENABLE_CAM_VIDEO_EXTRAS=1
+
+# VDIS em FHD 60fps e 4K/FHD60 Frontal (uw-support em 4K/60fps removido na v2.0.0:
+# sensor IMX355 8MP 3264x2448 nao suporta 3840x2160 nem 60fps -> congelava CommonEngine em SHUTDOWN)
+ENABLE_CAM_4K_60FPS_VDIS_UW_EXPERIMENTAL=1
+
+# Modo Video Retrato (desativado por padrao na v2.0.0: causa crash
+# IllegalArgumentException getResolution(-1) em updateShootingModePortraitVideoDim
+# pois o M53 nao tem mapa de resolucao LIVE_FOCUS_VIDEO nem hardware ToF)
+ENABLE_CAM_PORTRAIT_VIDEO_MODE=0
+
+# Qualidade de vida e 108MP (Otimizacao Inteligente avancada, Night Stop,
+# Photo Night + UW, Zoom Map, Stability Indicator, Quick Shutter, Flash UW,
+# Wide Lens Correction, Shape Correction, Sharp Sans Watermark, Motion Photo VDIS/PP,
+# Hyperlapse VDIS/Auto/Front Night, Burst=100, Document Scan Object Removal;
+# SEM Live Blur e SEM SUPPORT_SUPER_LARGE_RESOLUTION_ZOOM)
+ENABLE_CAM_QOL_AND_HIGHRES=1
+
+# Remover travas de gravacao durante Smart View (8 chaves LIMITATION_* -> false)
+ENABLE_CAM_SMARTVIEW_RECORDING_UNLOCK=1
+
+# Single Take Full completo (camera-feature.xml + service-feature.xml)
+ENABLE_SINGLE_TAKE_FULL_EXTRAS=1
 
 # =============================================================================
 # GRUPO B - Sistema (/system/etc/floating_feature.xml + wlan.wfd.hdcp)
@@ -163,6 +205,42 @@ ENABLE_SCREEN_OFF_MUSIC=1
 # Monitoramento de volume via DSP (AUDIO_SUPPORT_VOLUME_MONITOR=DSP; mantem STAGE=2 e GAIN=0)
 ENABLE_DSP_VOLUME_MONITOR=1
 
+# --- Novos desbloqueios de Sistema / Tela / Audio / Bateria / Game Booster v2.0.0 ---
+# Nota: Live Window Blur e Fullscreen AOD excluidos conforme preferencia do usuario.
+
+# Slider de Vividez + Vivid Plus + Night Dim (Conforto Aprimorado no Protetor Ocular)
+ENABLE_DISPLAY_VIVIDNESS_NIGHT_DIM=1
+
+# Modo de Microfone no Painel Rapido + Popup de Gravacao + VoIP Louder/Anti-Howling + Voice Boost
+ENABLE_AUDIO_MICMODE_AND_VOIP=1
+
+# Super HDR / Photo HDR (Ultra HDR na Galeria, Captura e Camera JPEG-R)
+ENABLE_PHOTO_HDR=1
+
+# Contorno Relumino (Acessibilidade linha S)
+ENABLE_RELUMINO_OUTLINE=1
+
+# Device Care extras (App Launch Responsiveness, PSM sem capar CPU por padrao, Longlife Option)
+ENABLE_DEVICECARE_EXTRAS=1
+
+# Menu de Saude da Bateria / Contagem de Ciclos (BSOH / SBP / EU Regulatory)
+ENABLE_BATTERY_HEALTH_MENU=1
+
+# Game Booster extras (Touch Fast Response, Craft Routine, Auto Control Default)
+ENABLE_GAMEBOOSTER_EXTRAS=1
+
+# Wi-Fi Inteligente / Adaptativo
+ENABLE_ADAPTIVE_WIFI=1
+
+# Ligar/Desligar Programado (Auto Power On/Off via RTC)
+ENABLE_AUTO_POWER_ON_OFF=1
+
+# Melhor Rosto (Best Face GPU) em Motion Photo / Galeria
+ENABLE_GALLERY_BEST_FACE=1
+
+# Posicao aleatoria de Video Wallpaper na Tela de Bloqueio
+ENABLE_LOCKSCREEN_VIDEO_RANDOM=1
+
 # =============================================================================
 # Itens excluidos definitivamente neste port (JA_NO_STOCK / codigo morto /
 # risco alto ou bootloop no DFRoot):
@@ -178,4 +256,10 @@ ENABLE_DSP_VOLUME_MONITOR=1
 #   Lockscreen Wallpaper Style, COMMON_SUPPORT_EVS, S-Pen / Direct Writing,
 #   Watch Controller, AppLock/SSecure/SmartWidget/GalleryEraser APKs,
 #   ArcSoft 4KB .so, MMFW_SUPPORT_HW_HDR e ro.config.tima=0
+# - Excluidos na v2.0.0 por bugs confirmados na Camera Samsung do M53:
+#   SUPPORT_BACK_WIDE_PRO (crash Pro/Video Pro em ZoomLensListView),
+#   SUPPORT_SLOW_MOTION_RESOLUTION_MENU (trava Slow Motion na logo por err:-22
+#   SMVR 1080p@120 inexistente no S5KHM6), SHOOTING_MODE_LIVE_FOCUS_VIDEO +
+#   *_PORTRAITVIDEO (crash getResolution(-1) em Video Retrato sem mapa/ToF),
+#   uw-support/seamless-zoom em 4K/60fps (IMX355 3264x2448 nao suporta 4K/60fps)
 # =============================================================================

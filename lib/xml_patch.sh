@@ -60,6 +60,12 @@ xml_is_blocked_key() {
         SUPPORT_3HDR_RECORDING) return 0 ;;
         SUPPORT_STAR_BURST) return 0 ;;
         SUPPORT_HYPER_LAPSE_RECORDING_MOTION_SPEED_64X) return 0 ;;
+        # Crash em modo 108MP na Camera Samsung (ZoomPresenter minZoomLevel=1000, maxZoomLevel=1000)
+        SUPPORT_SUPER_LARGE_RESOLUTION_ZOOM) return 0 ;;
+        # Crash no Retrato na Camera Samsung (tenta abrir CameraId 21 BACK_TELE_DUAL_PORTRAIT inexistente no M53)
+        SUPPORT_LIVE_FOCUS_LENS_TYPE_CHANGE|SUPPORT_LIVE_FOCUS_BACK_CAMERA_ANGLE_CHANGE_BY_ZOOM) return 0 ;;
+        # Crash nativo SIGSEGV em SingleTakeService (EngineSalientSmartCrop.i chama deinitSalientSmartCrop sem checar this.b -> double-free/UAF em libengine_salient_smartCrop-jni.so)
+        ENABLE_SINGLE_TAKE_LITE) return 0 ;;
         *) return 1 ;;
     esac
 }
